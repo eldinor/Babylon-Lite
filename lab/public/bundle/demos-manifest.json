@@ -1,46 +1,46 @@
 {
   "offscreen": {
-    "rawKB": 180.3,
-    "gzipKB": 75.7
+    "rawKB": 215.7,
+    "gzipKB": 89.5
   },
   "torus-states": {
-    "rawKB": 25.1,
-    "gzipKB": 8.8
+    "rawKB": 27.1,
+    "gzipKB": 9.7
   },
   "doom": {
-    "rawKB": 126.6,
-    "gzipKB": 42.5
+    "rawKB": 127,
+    "gzipKB": 42.6
   },
   "quake": {
-    "rawKB": 127.8,
-    "gzipKB": 46.3
+    "rawKB": 128.9,
+    "gzipKB": 46.7
   },
   "minecraft": {
-    "rawKB": 107.2,
-    "gzipKB": 38.8
+    "rawKB": 108.2,
+    "gzipKB": 39
   },
   "freeciv": {
-    "rawKB": 67.1,
-    "gzipKB": 25.2
+    "rawKB": 67.2,
+    "gzipKB": 25.3
   },
   "tetris": {
-    "rawKB": 70.5,
-    "gzipKB": 26
+    "rawKB": 70.9,
+    "gzipKB": 26.1
   },
   "mosquito-amber": {
-    "rawKB": 105,
-    "gzipKB": 41.8
+    "rawKB": 105.1,
+    "gzipKB": 41.9
   },
   "littlest-tokyo": {
-    "rawKB": 59,
+    "rawKB": 58.8,
     "gzipKB": 23.8
   },
   "bath-day": {
-    "rawKB": 178.5,
-    "gzipKB": 61.8
+    "rawKB": 178.8,
+    "gzipKB": 62.1
   },
   "platformer": {
-    "rawKB": 82.2,
-    "gzipKB": 29.1
+    "rawKB": 84.2,
+    "gzipKB": 30
   }
 }
