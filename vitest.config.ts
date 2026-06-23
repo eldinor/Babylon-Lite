@@ -24,6 +24,13 @@ export default defineConfig({
                     testTimeout: 300_000,
                 },
             },
+            {
+                extends: true,
+                test: {
+                    name: "lite-cloner",
+                    include: ["packages/lite-cloner/test/**/*.test.ts"],
+                },
+            },
         ],
     },
 });

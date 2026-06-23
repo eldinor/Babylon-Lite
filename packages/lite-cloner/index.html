@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="data:," />
+        <title>Lite Cloner</title>
+    </head>
+    <body>
+        <main class="workspace">
+            <section class="viewport" aria-label="Cloner viewport">
+                <canvas id="renderCanvas"></canvas>
+                <header class="viewport-header">
+                    <div>
+                        <h1>Lite Cloner</h1>
+                        <div id="runtimeStatus" class="runtime-status">Initializing WebGPU</div>
+                    </div>
+                    <div class="toolbar">
+                        <button id="resetButton" type="button" class="command-button">Reset</button>
+                    </div>
+                </header>
+                <div id="errorPanel" class="error-panel" hidden></div>
+            </section>
+
+            <aside class="inspector" aria-label="Cloner controls">
+                <div class="inspector-heading">
+                    <span>Target</span>
+                    <strong id="instanceReadout">12 instances</strong>
+                </div>
+
+                <div class="segmented" role="group" aria-label="Target type">
+                    <button type="button" data-target="mesh" class="is-selected" aria-pressed="true">Mesh</button>
+                    <button type="button" data-target="node" aria-pressed="false">SceneNode</button>
+                </div>
+
+                <section class="control-section">
+                    <h2>Distribution</h2>
+                    <label class="range-control">
+                        <span>Count</span>
+                        <output id="countOutput">12</output>
+                        <input id="countInput" type="range" min="1" max="32" step="1" value="12" />
+                    </label>
+
+                    <div class="field-label">Mode</div>
+                    <div class="segmented compact" role="group" aria-label="Interpolation mode">
+                        <button type="button" data-mode="absolute" class="is-selected" aria-pressed="true">Absolute</button>
+                        <button type="button" data-mode="relative" aria-pressed="false">Relative</button>
+                    </div>
+
+                    <label class="range-control">
+                        <span>Growth</span>
+                        <output id="growthOutput">1.00</output>
+                        <input id="growthInput" type="range" min="0" max="2" step="0.01" value="1" />
+                    </label>
+
+                    <label class="range-control">
+                        <span>Offset</span>
+                        <output id="offsetOutput">0.00</output>
+                        <input id="offsetInput" type="range" min="-5" max="5" step="0.05" value="0" />
+                    </label>
+                </section>
+
+                <section class="control-section">
+                    <h2>Position</h2>
+                    <div class="vector-control" data-vector="position">
+                        <label><span>X</span><input type="number" step="0.1" value="14" /></label>
+                        <label><span>Y</span><input type="number" step="0.1" value="3.5" /></label>
+                        <label><span>Z</span><input type="number" step="0.1" value="0" /></label>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>Rotation</h2>
+                    <div class="vector-control" data-vector="rotation">
+                        <label><span>X</span><input type="number" step="1" value="0" /></label>
+                        <label><span>Y</span><input type="number" step="1" value="24" /></label>
+                        <label><span>Z</span><input type="number" step="1" value="8" /></label>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>Scale</h2>
+                    <div class="vector-control" data-vector="scale">
+                        <label><span>X</span><input type="number" step="0.05" value="0.55" /></label>
+                        <label><span>Y</span><input type="number" step="0.05" value="1.45" /></label>
+                        <label><span>Z</span><input type="number" step="0.05" value="0.55" /></label>
+                    </div>
+                </section>
+            </aside>
+        </main>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>

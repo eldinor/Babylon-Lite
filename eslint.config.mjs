@@ -18,6 +18,7 @@ export default tseslint.config(
             "pages-dist/**",
             "node_modules/**",
             "**/node_modules/**",
+            "packages/bp-cloner/**",
             "reference/lite/**",
             "test-results/**",
             "scripts/**",

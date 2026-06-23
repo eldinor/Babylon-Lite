@@ -34,6 +34,14 @@ The main engine package is `packages/babylon-lite`. The lab/gallery is under `la
 
 Follow `GUIDANCE.md` test scoping: full parity is required when engine/runtime code under `packages/babylon-lite/src/**` changes, but lab-only/docs/static changes do not require parity unless requested.
 
+## Note Index
+
+- `architecture-map.md`: engine, scene, frame-graph, loader, and parity architecture.
+- `workflow-notes.md`: change-scope and validation rules.
+- `app-development.md`: practical conventions for building Babylon Lite applications and demos.
+- `vite-babylon-lite-template-brief.md`: portable brief for scaffolding a separate minimal Vite app.
+- `babylon-lite-playground-plan.md`: design notes for a future playground experience.
+
 ## Git Note
 
 In this local checkout, plain `git status` hit Git's safe-directory guard. Use a per-command override instead of changing global config:

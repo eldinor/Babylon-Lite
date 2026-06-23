@@ -1,0 +1,265 @@
+:root {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    color: #f2f4ef;
+    background: #111312;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+.workspace {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 328px;
+    background: #111312;
+}
+
+.viewport {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background: #161918;
+}
+
+#renderCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    outline: none;
+}
+
+.viewport-header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    pointer-events: none;
+}
+
+h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.runtime-status {
+    margin-top: 7px;
+    color: #aeb6af;
+    font-size: 12px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.command-button,
+.segmented button {
+    min-height: 34px;
+    border: 1px solid #414743;
+    border-radius: 5px;
+    background: rgba(22, 25, 24, 0.9);
+    color: #e8ece8;
+    cursor: pointer;
+}
+
+.command-button {
+    padding: 0 13px;
+}
+
+.command-button:hover,
+.segmented button:hover {
+    border-color: #91c9a6;
+}
+
+.command-button:focus-visible,
+.segmented button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #91c9a6;
+    outline-offset: 2px;
+}
+
+.error-panel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(420px, calc(100% - 40px));
+    transform: translate(-50%, -50%);
+    border: 1px solid #b96556;
+    border-radius: 6px;
+    background: #281b18;
+    color: #ffd9d1;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.inspector {
+    min-width: 0;
+    overflow-y: auto;
+    border-left: 1px solid #303431;
+    background: #1b1e1c;
+    padding: 18px;
+}
+
+.inspector-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #b9c0ba;
+    font-size: 12px;
+}
+
+.inspector-heading strong {
+    color: #91c9a6;
+    font-weight: 600;
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.segmented button {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.segmented button.is-selected {
+    border-color: #91c9a6;
+    background: #274033;
+    color: #dff5e7;
+}
+
+.segmented.compact button {
+    min-height: 30px;
+}
+
+.control-section {
+    padding: 18px 0;
+    border-bottom: 1px solid #303431;
+}
+
+.control-section:last-child {
+    border-bottom: 0;
+}
+
+.control-section h2,
+.field-label {
+    margin: 0 0 11px;
+    color: #f0f2ef;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+.field-label {
+    margin-top: 16px;
+    color: #b9c0ba;
+    font-weight: 500;
+}
+
+.range-control {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px 12px;
+    margin-top: 15px;
+    color: #b9c0ba;
+    font-size: 12px;
+}
+
+.range-control:first-of-type {
+    margin-top: 0;
+}
+
+.range-control output {
+    color: #f0f2ef;
+    font-variant-numeric: tabular-nums;
+}
+
+.range-control input[type="range"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #91c9a6;
+}
+
+.vector-control {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.vector-control label {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    color: #8f9891;
+    font-size: 11px;
+}
+
+.vector-control input {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    border: 1px solid #3a403c;
+    border-radius: 4px;
+    background: #131614;
+    color: #eef1ed;
+    padding: 0 7px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(260px, 58vh) minmax(0, 42vh);
+    }
+
+    .inspector {
+        border-top: 1px solid #303431;
+        border-left: 0;
+        padding: 14px 16px 24px;
+    }
+
+    .viewport-header {
+        padding: 14px 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .control-section {
+        padding: 15px 0;
+    }
+}
